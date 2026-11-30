@@ -26,11 +26,11 @@ pinout:
   ui[0]: "a[0]"
   ui[1]: "a[1]"
   ui[2]: "a[2]"
-  ui[3]: "a[sign]"
+  ui[3]: "a[3]"
   ui[4]: "b[0]"
   ui[5]: "b[1]"
   ui[6]: "b[2]"
-  ui[7]: "b[sign]"
+  ui[7]: "b[3]"
 
   # Outputs
   uo[0]: "out[0]"
@@ -40,7 +40,7 @@ pinout:
   uo[4]: "out[4]"
   uo[5]: "out[5]"
   uo[6]: "out[6]"
-  uo[7]: "out[sign]"
+  uo[7]: "out[7]"
 
   # Bidirectional pins
   uio[0]: ""
