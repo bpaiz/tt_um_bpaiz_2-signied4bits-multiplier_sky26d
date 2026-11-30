@@ -120,7 +120,15 @@ module tb ();
 
         expected = a * b;
 
-        $display("%0d * %0d = %0d", $signed(a), $signed(b), $signed(uo_out));
+        $display(
+          "A=%0d (%b) B=%0d (%b) OUT=%0d (%b)",
+          a,
+          ui_in[3:0],
+          b,
+          ui_in[7:4],
+          $signed(uo_out),
+          uo_out
+        );
 
         if ($signed(uo_out) !== expected) begin
 
