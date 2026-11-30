@@ -86,32 +86,33 @@ module tb ();
 
     $display("");
     $display("=====================================");
-    $display(" Tiny Tapeout 4x4 Signed Multiplier");
+    $display(" Tiny Tapeout 4x4 Unsigned Multiplier");
     $display("=====================================");
+    $display("");
 
     //------------------------------------------------
-    // Corner cases
+    // Corner Cases
     //------------------------------------------------
 
-    ui_in = {4'b1000,4'b1000}; // -8 * -8
+    ui_in = {4'd15, 4'd15};
     #1;
-    $display("-8 * -8 = %0d", $signed(uo_out));
+    $display("15 * 15 = %0d", uo_out);
 
-    ui_in = {4'b0111,4'b0111}; // 7 * 7
+    ui_in = {4'd10, 4'd7};
     #1;
-    $display(" 7 *  7 = %0d", $signed(uo_out));
+    $display("10 * 7 = %0d", uo_out);
 
-    ui_in = {4'b1000,4'b0111}; // 7 * -8
+    ui_in = {4'd0, 4'd12};
     #1;
-    $display(" 7 * -8 = %0d", $signed(uo_out));
+    $display("0 * 12 = %0d", uo_out);
 
     //------------------------------------------------
-    // Exhaustive verification
+    // Exhaustive Verification
     //------------------------------------------------
 
-    for (a = -8; a <= 7; a = a + 1) begin
+    for (a = 0; a <= 15; a = a + 1) begin
 
-      for (b = -8; b <= 7; b = b + 1) begin
+      for (b = 0; b <= 15; b = b + 1) begin
 
         ui_in[3:0] = a[3:0];
         ui_in[7:4] = b[3:0];
@@ -120,24 +121,19 @@ module tb ();
 
         expected = a * b;
 
-        $display(
-          "A=%0d (%b) B=%0d (%b) OUT=%0d (%b)",
-          a,
-          ui_in[3:0],
-          b,
-          ui_in[7:4],
-          $signed(uo_out),
-          uo_out
-        );
+        $display("%0d * %0d = %0d",
+                 a,
+                 b,
+                 uo_out);
 
-        if ($signed(uo_out) !== expected) begin
+        if (uo_out !== expected[7:0]) begin
 
           $display("");
           $display("FAIL");
           $display("A        = %0d", a);
           $display("B        = %0d", b);
           $display("Expected = %0d", expected);
-          $display("Got      = %0d", $signed(uo_out));
+          $display("Got      = %0d", uo_out);
 
           $fatal(1);
 
@@ -148,7 +144,9 @@ module tb ();
     end
 
     $display("");
+    $display("=====================================");
     $display("PASS: All 256 combinations verified.");
+    $display("=====================================");
     $display("");
 
     $finish;
@@ -156,3 +154,5 @@ module tb ();
   end
 
 endmodule
+
+`default_nettype wire
