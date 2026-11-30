@@ -18,10 +18,11 @@ module tt_um_bpaiz_multiplier (
     input  wire       rst_n
 );
 
-    wire signed [3:0] a;
-    wire signed [3:0] b;
+    // Operandos sin signo
+    wire [3:0] a;
+    wire [3:0] b;
 
-    wire signed [7:0] product;
+    wire [7:0] product;
 
     assign a = ui_in[3:0];
     assign b = ui_in[7:4];
@@ -36,3 +37,5 @@ module tt_um_bpaiz_multiplier (
     wire _unused = &{ena, clk, rst_n, uio_in, 1'b0};
 
 endmodule
+
+`default_nettype wire
