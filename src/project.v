@@ -4,6 +4,7 @@
  */
 
 `default_nettype none
+`timescale 1ns / 1ps
 
 module tt_um_bpaiz_multiplier (
     input  wire [7:0] ui_in,
@@ -18,11 +19,10 @@ module tt_um_bpaiz_multiplier (
     input  wire       rst_n
 );
 
-    // Operandos sin signo
-    wire [3:0] a;
-    wire [3:0] b;
+    wire signed [3:0] a;
+    wire signed [3:0] b;
 
-    wire [7:0] product;
+    wire signed [7:0] product;
 
     assign a = ui_in[3:0];
     assign b = ui_in[7:4];
@@ -38,4 +38,3 @@ module tt_um_bpaiz_multiplier (
 
 endmodule
 
-`default_nettype wire
